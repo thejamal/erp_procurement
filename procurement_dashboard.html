@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Procurement Dashboard Mockup</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6fa; margin: 0; }
+    header { background: #2c3e50; color: #fff; padding: 1rem; text-align: center; }
+    .container { max-width: 900px; margin: 2rem auto; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px #ccc; padding: 2rem; }
+    .modules { display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center; }
+    .module { background: #eaf0f6; border-radius: 6px; padding: 1.5rem; width: 200px; text-align: center; cursor: pointer; transition: box-shadow 0.2s; }
+    .module:hover { box-shadow: 0 2px 8px #b0c4de; }
+    .actions { margin-top: 2rem; }
+    .action-list { list-style: none; padding: 0; }
+    .action-list li { background: #f9fafb; margin: 0.5rem 0; padding: 0.75rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Digital Procurement Application Dashboard</h1>
+    <p>Visualize and interact with procurement modules</p>
+  </header>
+  <div class="container">
+    <h2>Select a Module</h2>
+    <div class="modules">
+      <div class="module" onclick="showActions('rfq')">RFQ Management</div>
+      <div class="module" onclick="showActions('vendor')">Vendor Management</div>
+      <div class="module" onclick="showActions('purchase')">Purchase Orders</div>
+      <div class="module" onclick="showActions('analytics')">Analytics & Insights</div>
+      <div class="module" onclick="showActions('compliance')">Compliance & Audit</div>
+      <div class="module" onclick="showActions('settings')">System Settings</div>
+    </div>
+    <div class="actions" id="actions">
+      <h3>Module Actions</h3>
+      <ul class="action-list" id="actionList">
+        <li>Select a module to view actions</li>
+      </ul>
+    </div>
+  </div>
+  <script>
+    const actions = {
+      rfq: [
+        "Create new RFQ",
+        "View RFQ status",
+        "Compare supplier quotes",
+        "Approve or reject RFQ"
+      ],
+      vendor: [
+        "Add new vendor",
+        "View vendor profiles",
+        "Evaluate vendor performance",
+        "Blacklist or activate vendor"
+      ],
+      purchase: [
+        "Create purchase order",
+        "Track order status",
+        "Approve/reject orders",
+        "View order history"
+      ],
+      analytics: [
+        "View spend analysis",
+        "Generate procurement reports",
+        "Monitor KPIs",
+        "Forecast demand"
+      ],
+      compliance: [
+        "Audit procurement activities",
+        "Check policy compliance",
+        "Generate compliance reports",
+        "Manage approval workflows"
+      ],
+      settings: [
+        "Configure system modules",
+        "Manage user roles",
+        "Set approval limits",
+        "Integrate with ERP"
+      ]
+    };
+
+      const descriptions = {
+        rfq: {
+          title: "RFQ Management",
+          purpose: "Create and manage Requests for Quotation (RFQs) to invite suppliers to bid for goods/services.",
+          help: "Helps procurement teams efficiently source competitive bids, compare offers, and select the best suppliers.",
+          mandatory: [
+            "RFQ Title/Name",
+            "Description of goods/services",
+            "Submission deadline",
+            "List of required items/services",
+            "Quantity",
+            "Delivery location",
+            "Contact person"
+          ]
+        },
+        vendor: {
+          title: "Vendor Management",
+          purpose: "Add, review, and manage supplier/vendor profiles and performance.",
+          help: "Enables procurement teams to maintain accurate supplier records, evaluate performance, and ensure compliance.",
+          mandatory: [
+            "Vendor Name",
+            "Company Registration Number",
+            "Contact details (email, phone)",
+            "Address",
+            "Tax ID/VAT Number",
+            "Category of goods/services",
+            "Bank account details"
+          ]
+        },
+        purchase: {
+          title: "Purchase Orders",
+          purpose: "Create and track purchase orders for approved procurement requests.",
+          help: "Streamlines the ordering process, ensures accurate records, and facilitates timely delivery of goods/services.",
+          mandatory: [
+            "PO Number",
+            "Vendor Name",
+            "Item(s) description",
+            "Quantity",
+            "Unit price",
+            "Total amount",
+            "Delivery date",
+            "Billing address",
+            "Shipping address"
+          ]
+        },
+        analytics: {
+          title: "Analytics & Insights",
+          purpose: "View procurement data, generate reports, and monitor KPIs.",
+          help: "Provides actionable insights for better decision-making and performance tracking.",
+          mandatory: [
+            "Date range (from/to)",
+            "Report type (spend analysis, vendor performance, etc.)",
+            "Department/Category filter"
+          ]
+        },
+        compliance: {
+          title: "Compliance & Audit",
+          purpose: "Ensure procurement activities meet policy and regulatory requirements; audit trails.",
+          help: "Helps teams maintain transparency, accountability, and regulatory compliance.",
+          mandatory: [
+            "Audit period (from/to)",
+            "Department/Process to audit",
+            "Compliance checklist selection",
+            "Auditor name"
+          ]
+        },
+        settings: {
+          title: "System Settings",
+          purpose: "Configure system modules, manage user roles, and set approval limits.",
+          help: "Allows teams to tailor the system to their needs, manage access, and integrate with other platforms.",
+          mandatory: [
+            "Module to configure",
+            "User role/permission",
+            "Approval limit amount",
+            "Integration settings (ERP, email, etc.)"
+          ]
+        }
+      };
+
+    function showActions(module) {
+      const list = document.getElementById('actionList');
+      list.innerHTML = '';
+      actions[module].forEach(action => {
+        const li = document.createElement('li');
+        li.textContent = action;
+        list.appendChild(li);
+      });
+        // Show description, purpose, help, and mandatory fields
+        const actionsDiv = document.getElementById('actions');
+        const desc = descriptions[module];
+        let infoHtml = `<div style='margin-top:1.5rem;padding:1rem;background:#f4f6fa;border-radius:6px;'>`;
+        infoHtml += `<h3>${desc.title}</h3>`;
+        infoHtml += `<strong>Purpose:</strong> ${desc.purpose}<br>`;
+        infoHtml += `<strong>How it helps:</strong> ${desc.help}<br>`;
+        infoHtml += `<strong>Mandatory Fields:</strong><ul style='margin-top:0.5rem;'>`;
+        desc.mandatory.forEach(field => {
+          infoHtml += `<li>${field}</li>`;
+        });
+        infoHtml += `</ul></div>`;
+        actionsDiv.querySelector('h3').innerHTML = 'Module Actions';
+        if (!actionsDiv.querySelector('.module-info')) {
+          const infoDiv = document.createElement('div');
+          infoDiv.className = 'module-info';
+          infoDiv.innerHTML = infoHtml;
+          actionsDiv.appendChild(infoDiv);
+        } else {
+          actionsDiv.querySelector('.module-info').innerHTML = infoHtml;
+        }
+    }
+  </script>
+</body>
+</html>
